@@ -130,3 +130,39 @@ function fc_handle_pendaftaran_ajax() {
 }
 add_action('wp_ajax_fc_submit_pendaftaran', 'fc_handle_pendaftaran_ajax');
 add_action('wp_ajax_nopriv_fc_submit_pendaftaran', 'fc_handle_pendaftaran_ajax');
+
+/**
+ * 5. Custom Meta Box di WP Admin untuk melihat detail Data Pendaftaran dengan rapi
+ */
+function fc_add_pendaftaran_metabox() {
+    add_meta_box(
+        'fc_pendaftaran_detail',
+        'Rincian Data Pendaftar',
+        'fc_render_pendaftaran_metabox',
+        'pendaftaran',
+        'normal',
+        'high'
+    );
+}
+add_action('add_meta_boxes', 'fc_add_pendaftaran_metabox');
+
+function fc_render_pendaftaran_metabox($post) {
+    $fields = array(
+        'Judul Pelatihan' => get_post_meta($post->ID, 'judul_pelatihan', true),
+        'Nama Perusahaan' => get_post_meta($post->ID, 'nama_perusahaan', true),
+        'Jumlah Peserta'  => get_post_meta($post->ID, 'jumlah_peserta', true),
+        'Nama PIC'        => get_post_meta($post->ID, 'nama_pic', true),
+        'Email'           => get_post_meta($post->ID, 'email', true),
+        'No. WhatsApp/HP' => get_post_meta($post->ID, 'no_hp', true),
+        'Catatan'         => get_post_meta($post->ID, 'catatan', true),
+    );
+
+    echo '<table class="widefat striped" style="margin-top:8px;"><tbody>';
+    foreach ($fields as $label => $value) {
+        echo '<tr>';
+        echo '<th style="width:200px; font-weight:600;">' . esc_html($label) . '</th>';
+        echo '<td>' . esc_html($value ?: '-') . '</td>';
+        echo '</tr>';
+    }
+    echo '</tbody></table>';
+}
