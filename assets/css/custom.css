@@ -1,0 +1,61 @@
+:root {
+  --fc-navy: #0b213e;
+  --fc-blue: #1252a3;
+  --fc-blue-hover: #0e4182;
+  --fc-bg-soft: #f3f6fa;
+  --fc-text-dark: #1e293b;
+  --fc-text-muted: #64748b;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--fc-text-dark);
+}
+
+/* Efek Hover Kartu Pelatihan */
+.fc-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.fc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(18, 82, 163, 0.15);
+  border-color: #cbd5e1;
+}
+
+/* Transisi Step Multi-Step Form */
+.step-panel {
+  animation: fadeSlideIn 0.35s ease forwards;
+}
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Active Tab di Halaman Detail */
+.detail-tab.active {
+  color: var(--fc-blue);
+  border-bottom: 2px solid var(--fc-blue);
+  font-weight: 600;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
